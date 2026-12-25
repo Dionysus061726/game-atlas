@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Game Atlas · 游戏足迹</title>
+  <link rel="stylesheet" href="atlas.css?v=2">
+  <link rel="stylesheet" href="world.css">
+  <link rel="stylesheet" href="ratings.css?v=5">
+</head>
+<body>
+  <main id="atlas">
+    <div id="skies" aria-hidden="true"></div>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="16"/><ellipse cx="24" cy="24" rx="8" ry="16" transform="rotate(31 24 24)"/>
+          <ellipse cx="24" cy="24" rx="23" ry="6" transform="rotate(-26 24 24)"/>
+          <path fill="currentColor" stroke="none" d="M36 0q0 8-7 8 7 0 7 8 0-8 7-8-7 0-7-8"/>
+        </svg>
+        GAME ATLAS
+      </div>
+      <span id="summary"></span>
+      <button id="explore" aria-controls="explorer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>
+        <span>世界足迹</span>
+      </button>
+      <button id="library" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24"><path d="M3 4h4v16H3zM10 4h3v16h-3zM16 5l3-1 3 15-3 1z"/></svg>游戏库
+      </button>
+      <button id="expand" aria-label="进入全屏" title="进入全屏">
+        <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+      </button>
+    </header>
+    <article aria-live="polite" aria-atomic="true">
+      <div id="english"></div>
+      <h1></h1>
+      <div id="meta"></div>
+      <div class="review-band">
+        <dl>
+          <div><dt>游玩时长</dt><dd id="hours"></dd></div>
+          <div><dt>我的评分</dt><dd id="score"></dd></div>
+          <div><dt>个人排名</dt><dd id="rank"></dd></div>
+        </dl>
+        <div class="rating-panel">
+          <svg id="main-radar" class="radar" viewBox="0 0 360 300" role="img" aria-live="off" aria-label="五维评分"></svg>
+          <button id="rating-open" type="button" aria-haspopup="dialog" aria-controls="rating-dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 12-12 5 5L9 20l-6 1zM13 6l5 5"/></svg>
+            编辑评分
+          </button>
+        </div>
+      </div>
+      <blockquote></blockquote>
+    </article>
+    <div class="world">
+      <canvas aria-hidden="true"></canvas>
+      <div id="marker">
+        <div class="pin"></div>
+        <button type="button" class="place" aria-haspopup="dialog" aria-controls="studio-dialog">
+          <b id="city"></b><span id="country"></span><small id="more-places"></small>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5m0-9v2"/></svg>
+          <small id="coordinates"></small>
+        </button>
+      </div>
+    </div>
+    <footer>
+      <nav aria-label="选择游戏"></nav>
+      <div class="steps">
+        <button aria-label="上一款" id="prev"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+        <div class="counter"><span id="current"></span><i></i><span id="total"></span></div>
+        <button aria-label="下一款" id="next"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+      </div>
+    </footer>
+    <dialog id="rating-dialog" aria-labelledby="rating-title">
+      <form id="rating-form">
+        <div class="bar">
+          <small>五维评分</small>
+          <button id="rating-close" type="button" aria-label="关闭评分"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+        </div>
+        <h2 id="rating-title"></h2>
+        <div class="rating-body">
+          <div class="radar-wrap">
+            <svg id="radar" class="radar" viewBox="0 0 360 300" role="img" aria-label="五维评分雷达图"></svg>
+            <div class="rating-scale">
+              <span>维度基准</span>
+              <button type="button" data-scale="100" aria-pressed="true">100 分</button>
+              <button type="button" data-scale="20" aria-pressed="false">20 分</button>
+            </div>
+          </div>
+          <div class="rating-fields">
+            <div id="dimensions"></div>
+            <div class="rating-row overall">
+              <label for="overall">我的总分</label>
+              <input id="overall" type="text" inputmode="decimal" placeholder="—" autocomplete="off">
+              <span>/ 100</span>
+            </div>
+            <small>单项允许超分。∞ 只标记特别出色的维度，总分由你单独给出。</small>
+          </div>
+        </div>
+        <div class="rating-actions">
+          <small id="rating-status" role="status">保存仅在当前浏览器生效。</small>
+          <button type="submit">保存到本机</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="game-dialog" aria-labelledby="library-title">
+      <div class="bar"><h2 id="library-title">游戏库</h2><span id="matches" aria-live="polite"></span>
+        <button id="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+      </div>
+      <input type="search" placeholder="搜索游戏、工作室或城市" aria-label="搜索游戏、工作室或城市">
+      <div id="results"></div>
+      <small id="library-summary"></small>
+    </dialog>
+    <dialog id="studio-dialog" aria-labelledby="studio-title">
+      <div class="bar">
+        <small id="studio-basis"></small>
+        <button id="studio-close" aria-label="关闭地点详情"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+      </div>
+      <h2 id="studio-title"></h2>
+      <div id="studio-game"></div>
+      <div id="studio-stops"></div>
+      <p id="studio-note"></p>
+      <div id="studio-sources"></div>
+    </dialog>
+    <section id="explorer" aria-label="世界足迹" hidden>
+      <div id="space">
+        <div id="orb" tabindex="0" aria-label="地球仪，可拖动或用方向键旋转，使用加减键缩放">
+          <div id="pins"></div>
+        </div>
+        <div id="map-tools">
+          <span class="gesture">拖动旋转　·　滚轮缩放</span>
+          <button id="minus" aria-label="缩小" title="缩小">−</button>
+          <button id="plus" aria-label="放大" title="放大">+</button>
+          <button id="home" title="恢复全球视角" aria-label="恢复全球视角">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg>
+          </button>
+        </div>
+      </div>
+      <aside id="directory">
+        <div id="all-cities">
+          <h2>世界足迹</h2>
+          <p id="world-totals"></p>
+          <div class="world-filter">
+            <label>
+              <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+              <input id="city-query" type="search" placeholder="搜索城市、工作室、游戏" aria-label="搜索城市、国家、工作室或游戏">
+            </label>
+            <select id="continent" aria-label="按大洲筛选"><option value="">全球</option></select>
+          </div>
+          <div class="world-head"><span id="place-count"></span><span>游戏数</span></div>
+          <div id="places" class="scroll-list"></div>
+        </div>
+        <div id="city-details" hidden>
+          <button id="back-to-cities">←　城市列表</button>
+          <h2 id="city-heading"></h2>
+          <p id="city-stats"></p>
+          <div id="neighbors"></div>
+          <div id="city-games" class="scroll-list"></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <script src="assets/earth-texture.js"></script>
+  <script src="earth.js?v=3"></script>
+  <script src="globe.js?v=3"></script>
+  <script src="palettes.js"></script>
+  <script src="games.js"></script>
+  <script src="platforms.js"></script>
+  <script src="studio-map.js"></script>
+  <script src="reviews.js?v=2"></script>
+  <script src="ratings.js?v=5"></script>
+  <script src="atlas.js?v=5"></script>
+  <script src="world.js"></script>
+</body>
+</html>

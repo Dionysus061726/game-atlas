@@ -1,0 +1,49 @@
+#map-styles {
+  display:flex; gap:2px; padding:3px; border-radius:22px;
+  border:1px solid #d7e5f33b; background:#05101bdb; box-shadow:0 3px 18px #03070c54;
+  margin-right:auto; white-space:nowrap;
+}
+#map-styles button {
+  --sample:linear-gradient(145deg,#87c3ad,#285675 75%);
+  display:flex; gap:7px; padding:6px 12px; border:1px solid transparent;
+  border-radius:20px; font-size:13px; color:#cad7df;
+}
+#map-styles button::before {
+  content:""; width:14px; height:14px; border-radius:50%; background:var(--sample);
+  box-shadow:0 0 0 1px #fff2,inset -2px -2px 3px #0108134d;
+}
+#map-styles button[value=game] { --sample:linear-gradient(135deg,var(--game-air) 10%,var(--game-land) 48%,var(--game-shore) 82%) }
+#map-styles button[value=ember] { --sample:radial-gradient(at 40% 35%,#ffefa8,#db7034 32%,#341a28 77%) }
+#map-styles button[value=holo] { --sample:linear-gradient(135deg,#71fefa,#256fdd 50%,#6d27bb) }
+#map-styles button[value=pixel] { --sample:linear-gradient(#97d890 40%,#2f9c61 40% 60%,#ffc874 60% 70%,#246ba4 70%) }
+#map-styles button:is(:hover,[aria-pressed=true]) { color:#ffeac1; background:#ffc4751f; border-color:#f9cf7b7a }
+#atlas:is([data-map=holo],[data-map=pixel]) .place {
+  background:#06172bca; box-shadow:0 0 0 6px #06172bca,0 3px 16px #020a17a8; border-radius:2px;
+}
+#atlas[data-map=ember] .pin { box-shadow:0 0 5px 3px #ffde83,0 0 18px 9px #fe772d,0 0 40px 13px #ff662973 }
+#atlas[data-map=ember] .pin::before { transform:rotate(45deg); border-radius:3px; inset:-7px; border-color:#fff1ce }
+#atlas[data-map=ember] .pin::after { border-color:#ffcd76 }
+#atlas[data-map=holo] .pin { border-radius:1px; background:#ceffff; box-shadow:0 0 15px 6px #00eaff; transform:translate(-50%,-50%) rotate(45deg) }
+#atlas[data-map=holo] .pin::before { border-color:#9efcff; border-radius:2px }
+#atlas[data-map=holo] .pin::after { border:2px dashed #75efff; opacity:.85 }
+#atlas[data-map=holo] .place, #atlas[data-map=holo] #coordinates { color:#b2f9ff }
+#atlas[data-map=pixel] .pin { border-radius:0; width:6px; height:6px; box-shadow:0 0 0 2px #432d27 }
+#atlas[data-map=pixel] .pin::before { inset:auto 1px 4px auto; border-radius:0; background:#ffefd6; width:4px; height:30px; box-shadow:0 0 0 2px #432d27 }
+#atlas[data-map=pixel] .pin::after { inset:auto auto 19px 5px; opacity:1; border-radius:0; background:#ff6147; width:18px; height:13px; border:2px solid #432d27; box-shadow:inset 0 3px #ffb04e; clip-path:polygon(0 0,100% 0,100% 25%,80% 25%,80% 75%,100% 75%,100% 100%,0 100%) }
+@media(max-width:1200px) {
+  #atlas[data-map] #summary { display:none }
+  #map-styles { margin-left:auto }
+}
+@media(max-width:1000px) {
+  #atlas[data-map] header { gap:12px }
+  #map-styles button { font-size:12px; padding:5px 8px; gap:4px }
+}
+@media(max-width:950px) {
+  #atlas[data-map] .brand { margin-right:auto }
+  #map-styles { position:absolute; left:50%; transform:translateX(-50%); top:calc(100% + 5px); z-index:2 }
+  #atlas[data-map] #explorer { top:108px }
+}
+@media(max-width:380px) {
+  #map-styles button { padding:5px; gap:3px }
+  #map-styles button::before { width:11px; height:11px }
+}
